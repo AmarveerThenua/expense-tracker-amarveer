@@ -72,26 +72,30 @@ const MainRIghtSide = () => {
     };
 
     return (
-        <div className="relative top-18 h-full flex flex-col p-4 bg-[#181A2D] border border-gray-800 rounded-2xl">
+        <div className="w-full h-full flex flex-col p-4 sm:p-5 bg-[#181A2D] border border-gray-800 rounded-2xl min-w-0">
 
             {/* Heading */}
             <div className="flex gap-3 items-center">
-                <div className="h-7 w-7 rounded-full bg-[#6B39F7] flex justify-center items-center pb-2 text-3xl">
+                <div className="h-7 w-7 shrink-0 rounded-full bg-[#6B39F7] flex justify-center items-center pb-2 text-3xl">
                     +
                 </div>
                 <h1 className="font-medium">Add Transaction</h1>
             </div>
 
             {/* Transaction Type */}
-            <div className="flex justify-between items-center mt-3 gap-2">
+            <div className="grid grid-cols-2 gap-2 mt-4">
 
                 <button
                     type="button"
-                    onClick={() => setTransactionType("Income")}
-                    className={`flex items-center gap-3 px-4 py-1 rounded-2xl border-2 cursor-pointer ${transactionType === "Income"
+                    onClick={() => {
+                        setTransactionType("Income");
+                        setFormData(prev => ({ ...prev, select: "" }));
+                    }}
+                    className={`flex items-center justify-center gap-2 px-2 sm:px-4 py-2 rounded-2xl border-2 cursor-pointer text-sm sm:text-base ${
+                        transactionType === "Income"
                             ? "bg-green-300/30 border-green-600"
                             : "bg-[#1D2036] border-gray-700"
-                        }`}
+                    }`}
                 >
                     <GiMoneyStack className="text-xl text-green-400" />
                     <span className="font-semibold">Income</span>
@@ -99,11 +103,15 @@ const MainRIghtSide = () => {
 
                 <button
                     type="button"
-                    onClick={() => setTransactionType("Expense")}
-                    className={`flex items-center gap-3 px-4 py-1 rounded-2xl border-2 cursor-pointer ${transactionType === "Expense"
+                    onClick={() => {
+                        setTransactionType("Expense");
+                        setFormData(prev => ({ ...prev, select: "" }));
+                    }}
+                    className={`flex items-center justify-center gap-2 px-2 sm:px-4 py-2 rounded-2xl border-2 cursor-pointer text-sm sm:text-base ${
+                        transactionType === "Expense"
                             ? "bg-red-300/20 border-red-600"
                             : "bg-[#1D2036] border-gray-700"
-                        }`}
+                    }`}
                 >
                     <GiExpense className="text-xl text-red-400" />
                     <span className="font-semibold">Expense</span>
@@ -114,7 +122,7 @@ const MainRIghtSide = () => {
             {/* Form */}
             <form
                 onSubmit={formHandler}
-                className="mt-3 flex flex-1 flex-col justify-between gap-3"
+                className="mt-4 flex flex-col gap-3 flex-1"
             >
 
                 {/* Title */}
@@ -124,7 +132,7 @@ const MainRIghtSide = () => {
                         name="title"
                         value={formData.title}
                         required
-                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none"
+                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none text-sm sm:text-base"
                         type="text"
                         placeholder="Title (e.g. Salary)"
                     />
@@ -138,11 +146,12 @@ const MainRIghtSide = () => {
                         name="select"
                         value={formData.select}
                         required
-                        className="border border-gray-500 bg-[#181A2D] text-gray-400 px-10 py-2 rounded-xl w-full outline-none"
+                        className="border border-gray-500 bg-[#181A2D] text-gray-400 px-10 py-2 rounded-xl w-full outline-none text-sm sm:text-base"
                     >
                         <option value="" disabled>
                             Select Category
                         </option>
+
                         {transactionType === "Income" ? (
                             <>
                                 <option value="Salary">Salary</option>
@@ -171,7 +180,7 @@ const MainRIghtSide = () => {
                         name="date"
                         value={formData.date}
                         required
-                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none text-gray-400 [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-70"
+                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none text-gray-400 text-sm sm:text-base [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-70"
                         type="date"
                     />
                     <MdOutlineDateRange className="absolute text-2xl text-gray-400 left-3 top-1/2 -translate-y-1/2" />
@@ -186,7 +195,7 @@ const MainRIghtSide = () => {
                         required
                         min="0"
                         step="0.01"
-                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none"
+                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none text-sm sm:text-base"
                         type="number"
                         placeholder="Amount"
                     />
@@ -199,7 +208,7 @@ const MainRIghtSide = () => {
                         onChange={handleChange}
                         value={formData.description}
                         name="description"
-                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none"
+                        className="border border-gray-500 px-10 py-2 rounded-xl w-full outline-none text-sm sm:text-base"
                         type="text"
                         placeholder="Description (optional)"
                     />
